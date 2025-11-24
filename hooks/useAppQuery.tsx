@@ -32,7 +32,6 @@ export function useAppQuery<
         return res.data;
       } catch (error) {
         const err = error as AxiosError<{ message?: string }>;
-        // toast.error(err?.response?.data?.message || "Failed to fetch data");
         console.log("error logs =====>", err);
         throw error;
       }

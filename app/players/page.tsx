@@ -107,31 +107,27 @@ export default function PlayersPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex-1 pl-64">
-        <Navbar />
-        <main className="p-6">
-          <div className="mb-8 flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-foreground">Players</h1>
-              <p className="mt-1 text-muted-foreground">
-                Manage player profiles and statistics
-              </p>
-            </div>
-            <Button onClick={handleCreate} className="gap-2">
-              <Plus className="h-4 w-4" />
-              Add Player
-            </Button>
+    <div>
+      <main>
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">Players</h1>
+            <p className="mt-1 text-muted-foreground">
+              Manage player profiles and statistics
+            </p>
           </div>
+          <Button onClick={handleCreate} className="gap-2">
+            <Plus className="h-4 w-4" />
+            Add Player
+          </Button>
+        </div>
 
-          <PlayersTable
-            players={players}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-          />
-        </main>
-      </div>
+        <PlayersTable
+          players={players}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+      </main>
 
       <PlayerModal
         isOpen={isModalOpen}

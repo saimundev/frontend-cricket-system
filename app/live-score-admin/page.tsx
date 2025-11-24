@@ -199,8 +199,7 @@ export default function LiveScoreAdminPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-      <main className="ml-64 p-8 pt-24">
+      <main className="">
         <div className="mb-6">
           <h1 className="text-3xl font-bold text-foreground">
             Live Score Admin Panel

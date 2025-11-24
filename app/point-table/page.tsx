@@ -154,11 +154,9 @@ export default function PointsTablePage() {
   const tournament = mockTournaments.find((t) => t.id === selectedTournament)
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex-1 pl-64">
-        <Navbar />
-        <main className="p-6">
+    <div >
+    
+        <main >
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-foreground">Points Table</h1>
             <p className="mt-1 text-muted-foreground">Tournament standings and team rankings</p>
@@ -271,7 +269,7 @@ export default function PointsTablePage() {
           </Card>
         </main>
       </div>
-    </div>
+   
   )
 }
 

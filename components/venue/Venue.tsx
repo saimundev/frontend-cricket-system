@@ -1,16 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Navbar } from '@/components/navbar';
-import { Sidebar } from '@/components/sidebar';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { VenueCard } from '@/components/venue/venue-card';
 import CustomModal from '../common/modal/CustomModal';
 import { VenueForm } from './VenueForm';
-import useModal from '@/store/useModal';
+import { useVenueModal } from '@/store/modals/venueModal';
+import DeleteModal from '../common/modal/DeleteModal';
+import createModalDeleteStore from '@/store/modals/createModalDeleteStore';
 
-interface Venue {
+export interface Venue {
   id: string;
   name: string;
   city: string;
@@ -71,17 +71,23 @@ const mockVenues: Venue[] = [
 ];
 
 export const Venue = () => {
-  const { isOpen, openModal, closeModal } = useModal();
+  const { closeModal, isOpen, data, mode, openAdd, openEdit } = useVenueModal();
+  const { isDeleteOpen, onDelete, onClose } = createModalDeleteStore();
   const [venues, setVenues] = useState<Venue[]>(mockVenues);
   const [editingVenue, setEditingVenue] = useState<Venue | null>(null);
 
   const handleEdit = (venue: Venue) => {
     setEditingVenue(venue);
+    openEdit(venue);
   };
 
   const handleDelete = (id: string) => {
-    setVenues(venues.filter((v) => v.id !== id));
+    onDelete(id);
   };
+
+  const onConfirm = () => {};
+
+  console.log('data', data);
 
   return (
     <>
@@ -92,7 +98,7 @@ export const Venue = () => {
             Manage cricket stadiums and grounds
           </p>
         </div>
-        <Button onClick={openModal} className="gap-2">
+        <Button onClick={openAdd} className="gap-2">
           <Plus className="h-4 w-4" />
           Add Venue
         </Button>
@@ -108,9 +114,19 @@ export const Venue = () => {
           />
         ))}
       </div>
+
+      {/* add and edit modal */}
       <CustomModal isOpen={isOpen} onClose={closeModal}>
-        <VenueForm onClose={closeModal} />
+        <VenueForm onClose={closeModal} mood={mode} defaultValue={data} />
       </CustomModal>
+
+      {/* delete modal */}
+      <DeleteModal
+        loading={false}
+        open={isDeleteOpen}
+        onClose={onClose}
+        onConfirm={onConfirm}
+      />
     </>
   );
 };

@@ -71,7 +71,7 @@ export default function LiveScorePublicPage() {
             </div>
             <div>
               <h1 className="text-lg font-bold text-foreground">
-                Cricket Live Score
+                Cricket Live Scoreewrewrwex
               </h1>
               <p className="text-xs text-muted-foreground">BPL 2024</p>
             </div>

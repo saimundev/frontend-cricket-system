@@ -93,11 +93,9 @@ export default function TournamentsPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex-1 pl-64">
-        <Navbar />
-        <main className="p-6">
+    <div>
+     
+        <main>
           <div className="mb-8 flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-foreground">
@@ -124,7 +122,7 @@ export default function TournamentsPage() {
             ))}
           </div>
         </main>
-      </div>
+    
 
       <TournamentModal
         isOpen={isModalOpen}

@@ -23,7 +23,7 @@ const navigation = [
   { name: 'Matches', href: '/matches', icon: Calendar },
   { name: 'Venues', href: '/venue', icon: MapPin },
   { name: 'Points Table', href: '/point-table', icon: BarChart3 },
-  { name: 'Live Score', href: '/live-score', icon: Radio },
+  { name: 'Live Score', href: '/live-score-public', icon: Radio },
   { name: 'Live Score Admin', href: '/live-score-admin', icon: Settings },
 ];
 
