@@ -1,6 +1,6 @@
 import { getLocalStorage, removeLocalStorage } from '@/helper/localStorage';
 import axios from 'axios';
-
+import Cookies from 'js-cookie';
 const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const api = axios.create({
@@ -9,7 +9,7 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const accessToken = getLocalStorage('access_token');
+    const accessToken = Cookies.get('accessToken');
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
     } else {
@@ -26,8 +26,8 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      removeLocalStorage('access_token');
-      removeLocalStorage('userInfo');
+      Cookies.remove('accessToken');
+      Cookies.remove('subStatus');
       if (window.location.pathname !== '/agency/login') {
         window.location.href = '/agency/login';
       }
